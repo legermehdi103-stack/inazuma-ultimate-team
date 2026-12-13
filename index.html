@@ -1,40 +1,162 @@
-<!doctype html><html lang="fr"><head>
+<!doctype html>
+<html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071329"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Inazuma UT">
-<title>Inazuma Eleven Ultimate Team</title>
+<meta name="theme-color" content="#071329"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Inazuma UT">
+<title>Inazuma Eleven Ultimate Team — V2</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#214d78,#071329 65%);color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-main{max-width:760px;margin:auto;padding:14px 14px 40px}header{padding:18px;border-radius:20px;background:linear-gradient(120deg,#142c50,#105078);border:1px solid #47749c}
-small{color:#f3cb69;letter-spacing:1.5px;font-weight:900}.title{font-size:25px;font-weight:950;margin:8px 0}.coins{float:right;color:#f3cb69;background:#07162b;padding:9px;border-radius:12px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}button,input,select{font:inherit}button{border:1px solid #29466e;border-radius:12px;padding:12px 8px;background:#142440;color:white;font-weight:800;cursor:pointer}button.active{background:#f3cb69;color:#15233a}section{display:none}section.active{display:block}h2{font-size:21px}.muted{color:#a9bad3;font-size:13px}.toolbar{display:flex;gap:8px;margin:12px 0}.toolbar input,.toolbar select{min-width:0;flex:1;background:#0d1d35;color:white;border:1px solid #355477;border-radius:10px;padding:10px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.card{padding:9px;border-radius:17px;color:#17253b;background:linear-gradient(145deg,#fff5c9,#e6bd63 40%,#98651f);border:2px solid #ffe6a0;box-shadow:0 8px 20px #0007;cursor:pointer}.card.silver{background:linear-gradient(145deg,#fff,#c6d3e6 45%,#7188a8);border-color:#e5f1ff}.card.epic{background:linear-gradient(145deg,#f5dcff,#a46bc9 48%,#40215f);border-color:#f1d2ff}.card.ultimate{background:linear-gradient(145deg,#fff4a8,#f08b35 45%,#8c263b);border-color:#fff1b0}
-.top{display:flex;justify-content:space-between;font-weight:950}.ovr{font-size:28px}.portrait{height:132px;margin:7px 0;border-radius:12px;background:radial-gradient(circle at 50% 30%,#7ea9cf,#294a70 55%,#10223d);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:drop-shadow(0 3px 4px #0008)}.fallback{font-size:55px;color:white;text-shadow:0 3px 8px #000}.name{text-align:center;font-size:15px;font-weight:950;min-height:34px;display:flex;align-items:center;justify-content:center}.team{text-align:center;font-size:9px;letter-spacing:.7px;margin:3px;min-height:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;border-top:1px solid #17253b55;padding-top:7px;margin-top:7px;font-size:9px;font-weight:900}.stats b{display:block;font-size:13px}.rarity{text-align:center;font-size:9px;font-weight:950;letter-spacing:1px;margin-top:7px}
-.pitch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:linear-gradient(#16734e,#0c493b);padding:12px;border:2px solid #4d9b78;border-radius:16px}.player{background:#1b3153;border:1px solid #b7c9e6;border-radius:9px;padding:8px;text-align:center;font-size:10px;min-height:72px}.player b{display:block;font-size:18px;color:#f3cb69}.player button{margin-top:5px;padding:5px;font-size:10px;width:100%}.box{padding:22px;text-align:center;border-radius:18px;background:linear-gradient(140deg,#79551c,#34214d 65%,#142b50);border:1px solid #d5b45e}.pack{font-size:60px}.action{width:100%;margin-top:12px;background:linear-gradient(100deg,#168fc4,#2365b9)}#details,#result{display:none;background:#10213c;border:1px solid #29466e;padding:14px;border-radius:13px;margin-top:12px}#details.show,#result.show{display:block}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.statgrid div{background:#0b1830;padding:9px;border-radius:8px;text-align:center;font-size:11px}.statgrid b{display:block;font-size:18px}.marketrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#10213c;border:1px solid #29466e;border-radius:12px;margin:8px 0;font-size:13px}.marketrow button{padding:8px 10px}footer{text-align:center;color:#7890ad;font-size:10px;margin:20px}@media(max-width:370px){nav{grid-template-columns:repeat(2,1fr)}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#235a88,#071329 68%);color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:760px;margin:auto;padding:14px 14px 44px}
+header{padding:18px;border-radius:20px;background:linear-gradient(120deg,#142c50,#105078);border:1px solid #47749c;box-shadow:0 12px 30px #0005}
+small{color:#f3cb69;letter-spacing:1.5px;font-weight:900}.title{font-size:26px;font-weight:950;margin:8px 0}.coins{float:right;color:#f3cb69;background:#07162b;padding:9px;border-radius:12px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}button,input,select{font:inherit}button{border:1px solid #29466e;border-radius:12px;padding:12px 8px;background:#142440;color:white;font-weight:800;cursor:pointer}button.active{background:#f3cb69;color:#15233a}
+section{display:none}section.active{display:block}h2{font-size:21px}.muted{color:#a9bad3;font-size:13px}
+.toolbar{display:flex;gap:8px;margin:12px 0}.toolbar input,.toolbar select{min-width:0;flex:1;background:#0d1d35;color:white;border:1px solid #355477;border-radius:10px;padding:11px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.card{padding:9px;border-radius:17px;color:#17253b;background:linear-gradient(145deg,#fff5c9,#e6bd63 40%,#98651f);border:2px solid #ffe6a0;box-shadow:0 8px 20px #0007;cursor:pointer;overflow:hidden}
+.card.silver{background:linear-gradient(145deg,#fff,#c6d3e6 45%,#7188a8);border-color:#e5f1ff}
+.card.epic{background:linear-gradient(145deg,#f5dcff,#a46bc9 48%,#40215f);border-color:#f1d2ff;color:#20142d}
+.card.ice{background:linear-gradient(145deg,#f1ffff,#a8e3f2 45%,#4c91b9);border-color:#d8f8ff}
+.card.ultimate{background:linear-gradient(145deg,#fff4a8,#f08b35 45%,#8c263b);border-color:#fff1b0}
+.card.gold{background:linear-gradient(145deg,#fff5c9,#e6bd63 40%,#98651f);border-color:#ffe6a0}
+.top{display:flex;justify-content:space-between;font-weight:950}.ovr{font-size:30px;line-height:1}.position{font-size:14px;margin-top:5px}.rarity-icon{font-size:20px}
+.portrait{height:150px;margin:8px 0;border-radius:12px;background:radial-gradient(circle at 50% 25%,#93c7ed,#31577e 60%,#12243e);overflow:hidden;position:relative}
+.portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff22 48%,transparent 65%);pointer-events:none}
+.portrait svg{width:100%;height:100%;display:block}
+.name{text-align:center;font-size:15px;font-weight:950;min-height:34px;display:flex;align-items:center;justify-content:center}
+.team{text-align:center;font-size:9px;letter-spacing:.7px;margin:3px;min-height:12px;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;border-top:1px solid #17253b55;padding-top:7px;margin-top:7px;font-size:9px;font-weight:900}
+.stats b{display:block;font-size:14px}.rarity{text-align:center;font-size:9px;font-weight:950;letter-spacing:1px;margin-top:7px}
+.pitch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:linear-gradient(#16734e,#0c493b);padding:12px;border:2px solid #4d9b78;border-radius:16px}
+.player{background:#1b3153;border:1px solid #b7c9e6;border-radius:9px;padding:8px;text-align:center;font-size:10px;min-height:72px}
+.player b{display:block;font-size:18px;color:#f3cb69}.player button{margin-top:5px;padding:5px;font-size:10px;width:100%}
+.box{padding:22px;text-align:center;border-radius:18px;background:linear-gradient(140deg,#79551c,#34214d 65%,#142b50);border:1px solid #d5b45e}
+.pack{font-size:60px}.action{width:100%;margin-top:12px;background:linear-gradient(100deg,#168fc4,#2365b9)}
+#details,#result{display:none;background:#10213c;border:1px solid #29466e;padding:14px;border-radius:13px;margin-top:12px}
+#details.show,#result.show{display:block}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.statgrid div{background:#0b1830;padding:9px;border-radius:8px;text-align:center;font-size:11px}.statgrid b{display:block;font-size:18px}
+.marketrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#10213c;border:1px solid #29466e;border-radius:12px;margin:8px 0;font-size:13px}
+.marketrow button{padding:8px 10px}.teamtag{display:inline-block;background:#10213c;border:1px solid #355477;border-radius:99px;padding:5px 9px;margin:3px;font-size:10px;color:#d9e8ff}
+footer{text-align:center;color:#7890ad;font-size:10px;margin:20px}
+@media(max-width:370px){nav{grid-template-columns:repeat(2,1fr)}.portrait{height:130px}.grid{gap:8px}.card{padding:7px}}
 </style></head><body><main>
-<header><small>COLLECTION CLASSIQUE · SAISONS 1 À 3</small><span class="coins" id="coins">🪙 100 000</span><div class="title">INAZUMA ELEVEN</div><small>ULTIMATE TEAM</small><p>⚡ COLLECTION & ÉQUIPE</p></header>
-<nav><button class="active" data-tab="cards">🃏 Cartes</button><button data-tab="team">⚽ Équipe</button><button data-tab="packs">🎁 Packs</button><button data-tab="market">🛒 Marché</button></nav>
-<section id="cards" class="active"><h2>Ma collection</h2><p class="muted" id="count"></p><div class="toolbar"><input id="search" placeholder="Rechercher un joueur…"><select id="teamFilter"><option value="">Toutes les équipes</option></select></div><div class="grid" id="collection"></div><div id="details"></div></section>
-<section id="team"><h2>Mon équipe · 4-3-3</h2><p class="muted">Appuie sur un poste pour choisir un joueur.</p><div class="pitch" id="pitch"></div><p id="teamRating" class="muted"></p></section>
-<section id="packs"><h2>Boutique</h2><div class="box"><div class="pack">🎁</div><h2>PACK ÉTOILE</h2><p>Un joueur à découvrir · 2 000 pièces</p><button class="action" id="open">OUVRIR LE PACK</button></div><div id="result"></div></section>
+<header><small>COLLECTION ÉTENDUE · SAISONS 1 À 3</small><span class="coins" id="coins">🪙 10 000</span><div class="title">INAZUMA ELEVEN</div><small>ULTIMATE TEAM · VERSION 2</small><p>⚡ Collectionne les joueurs de toutes les équipes</p></header>
+<nav>
+<button class="active" data-tab="cards">🃏 Cartes</button><button data-tab="team">⚽ Équipe</button><button data-tab="packs">🎁 Packs</button><button data-tab="market">🛒 Marché</button>
+</nav>
+<section id="cards" class="active"><h2>Ma collection</h2><p class="muted" id="count"></p>
+<div class="toolbar"><input id="search" placeholder="Rechercher un joueur…"><select id="teamFilter"><option value="">Toutes les équipes</option></select></div>
+<div class="grid" id="collection"></div><div id="details"></div></section>
+<section id="team"><h2>Mon équipe · 4-3-3</h2><p class="muted">Appuie sur un poste pour choisir ou remplacer un joueur.</p><div class="pitch" id="pitch"></div><p id="teamRating" class="muted"></p></section>
+<section id="packs"><h2>Boutique</h2><div class="box"><div class="pack">🎁</div><h2>PACK ÉTOILE</h2><p>Un joueur aléatoire parmi toutes les équipes · 2 000 pièces</p><button class="action" id="open">OUVRIR LE PACK</button></div><div id="result"></div></section>
 <section id="market"><h2>Marché des transferts</h2><p class="muted">Achète de nouveaux joueurs avec tes pièces.</p><div id="marketList"></div></section>
-<footer>VERSION 1.1 · Portraits anime via la galerie communautaire Inazuma Eleven Wiki. Notes non officielles.</footer></main>
+<footer>VERSION 2 · Illustrations originales stylisées · Jeu fan non officiel et non commercial.</footer>
+</main>
 <script>
-const data=[["Mark Evans", "GB", 91, "Raimon", "Légendaire", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Endou%20Mamoru%20(IE).png"], ["Axel Blaze", "BU", 90, "Raimon", "Légendaire", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED3))%20Gouenji%20Shuuya.png"], ["Jude Sharp", "MOC", 89, "Royal Academy / Raimon", "Légendaire", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED3))%20Kidou%20Yuuto.png"], ["Shawn Frost", "BU", 91, "Alpin / Raimon", "Légendaire", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED3))%20Fubuki%20Shirou.png"], ["Nathan Swift", "DG", 86, "Raimon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Kazemaru%20Ichirouta%20(IE).png"], ["Kevin Dragonfly", "BU", 84, "Raimon", "Or", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED3))%20Someoka%2C%20Jin%2C%20Kazemaru%2C%20and%20Kurimatsu.png"], ["Jack Wallside", "DC", 84, "Raimon", "Or", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED3))%20Domon%2C%20Megane%2C%20and%20Kabeyama.png"], ["Tod Ironside", "DD", 80, "Raimon", "Argent", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED4))%20Kurimatsu.png"], ["Steve Grim", "MC", 81, "Raimon", "Argent", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED3))%20Handa%2C%20Max%2C%20Shourin%2C%20and%20Shishido.png"], ["Maxwell Carson", "AD", 83, "Raimon", "Or", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED3))%20Handa%2C%20Max%2C%20Shourin%2C%20and%20Shishido.png"], ["Sam Kincaid", "MC", 78, "Raimon", "Argent", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED3))%20Handa%2C%20Max%2C%20Shourin%2C%20and%20Shishido.png"], ["Jim Wraith", "DC", 77, "Raimon", "Argent", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Shadow.png"], ["William Glass", "BU", 76, "Raimon", "Argent", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED3))%20Shourin%2C%20Someoka%2C%20and%20Shishido.png"], ["Erik Eagle", "MOC", 87, "Unicorn / Raimon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Ichinose%20and%20Domon.png"], ["Bobby Shearer", "DC", 82, "Raimon / Royal Academy", "Or", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Domon%20and%20Ichinose.png"], ["Timmy Saunders", "MC", 79, "Raimon", "Argent", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED4))%20Kurimatsu.png"], ["Joseph King", "GB", 86, "Royal Academy", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Genda%20Koujirou.png"], ["David Samford", "BU", 87, "Royal Academy", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Sakuma%20Jirou.png"], ["Peter Drent", "DC", 80, "Royal Academy", "Or", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Teikoku%20Gakuen%20(IE%20ED%207).png"], ["Ben Simmons", "DC", 79, "Royal Academy", "Argent", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Teikoku%20Gakuen%20(IE%20ED%207).png"], ["Alan Master", "MC", 78, "Royal Academy", "Argent", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Teikoku%20Gakuen%20(IE%20ED%207).png"], ["Derek Swing", "MC", 80, "Royal Academy", "Or", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Teikoku%20Gakuen%20(IE%20ED%207).png"], ["Aphrodi", "MOC", 94, "Zeus", "Ultime", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Aphrodi.png"], ["Reina Yagami", "BU", 90, "Gemini Storm", "Légendaire", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Reize.png"], ["Gazel", "BU", 91, "Diamond Dust", "Légendaire", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Gazel.png"], ["Burn", "BU", 91, "Prominence", "Légendaire", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Burn.png"], ["Desarm", "GB", 89, "Epsilon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Desarm%20and%20Gran.png"], ["Dvalin", "MOC", 88, "Epsilon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Desarm%20and%20Gran.png"], ["Bellatrix", "BU", 90, "Genesis", "Légendaire", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Ulvida.png"], ["Hiroto Kiyama", "BU", 95, "Genesis / Raimon", "Ultime", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Desarm%20and%20Gran.png"], ["Darren LaChance", "GB", 88, "Raimon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED4))%20Tachimukai.png"], ["Hurley Kane", "AD", 85, "Raimon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP2))%20Tsunami%20Jousuke.png"], ["Tori Vanguard", "DD", 84, "Raimon", "Or", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP2))%20Zaizen%20Touko.png"], ["Fudou Akio", "MOC", 90, "Inazuma Japon", "Légendaire", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED7))%20Fudou%2C%20Toramaru%2C%20Fuyuka%2C%20and%20Tobitaka.png"], ["Tsunami Jousuke", "DG", 86, "Inazuma Japon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP2))%20Tsunami%20Jousuke.png"], ["Tachimukai Yuuki", "GB", 86, "Inazuma Japon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP2))%20Tachimukai%20Yuuki.png"], ["Tobitaka Seiya", "DC", 85, "Inazuma Japon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP4))%20Tobitaka.png"], ["Toramaru Utsunomiya", "BU", 91, "Inazuma Japon", "Légendaire", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP4))%20Toramaru.png"], ["Midorikawa Ryuuji", "MC", 85, "Inazuma Japon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED4))%20Midorikawa.png"], ["Hijikata Raiden", "DC", 84, "Inazuma Japon", "Or", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(ED5))%20Hijikata%2C%20Kabeyama%2C%20Tsunami%2C%20Fubuki%2C%20and%20Midorikawa.png"], ["Sakuma Jirou", "BU", 88, "Inazuma Japon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP3))%20Genda%2C%20Aphrodi%2C%20and%20Sakuma.png"], ["Genda Koujirou", "GB", 87, "Royal Academy", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP3))%20Genda%2C%20Aphrodi%2C%20and%20Sakuma.png"], ["Fidio Aldena", "BU", 93, "Orpheus", "Ultime", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP4))%20Fidio%20Aldena.png"], ["Edgar Valtinas", "BU", 92, "Knights of Queen", "Ultime", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP5))%20Edgar%20Valtinas.png"], ["Rococo Urupa", "GB", 95, "Little Gigant", "Ultime", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(IE%20(OP4))%20Rococo%20and%20Daisuke.png"], ["Dylan Keats", "BU", 88, "Unicorn", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Dylan%20Keith.png"], ["Mark Krueger", "MOC", 89, "Unicorn", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Dylan%20Keith.png"], ["Ichinose Kazuya", "MOC", 88, "Unicorn / Raimon", "Épique", "https://inazuma-eleven.fandom.com/wiki/Special:FilePath/(Artwork)%20Ichinose%20and%20Domon.png"]].map((x,i)=>({id:i,name:x[0],pos:x[1],ovr:x[2],team:x[3],rarity:x[4],img:x[5],stats:[Math.min(99,x[2]+((i*7)%9)-4),Math.min(99,x[2]+((i*5)%11)-5),Math.min(99,x[2]+((i*3)%9)-4),Math.min(99,x[2]+((i*2)%9)-4),Math.min(99,x[2]+((i*4)%11)-5),Math.min(99,x[2]+((i*6)%9)-4)]}));
-const old=JSON.parse(localStorage.getItem("inazumaPlayers")||"null");
-let players=old&&old.length?old.map(p=>({...p,team:p.team||"Raimon",img:p.img||"",stats:p.stats||[80,80,80,80,80,80]})):data.slice(0,11).map(p=>({...p}));
-let coins=Number(localStorage.getItem("inazumaCoins")||10000),lineup=JSON.parse(localStorage.getItem("inazumaLineup")||"null")||Array(11).fill(null);
+const data=[
+["Mark Evans","GB",91,"Raimon","Légendaire","#263c55","#e6a52e","gold","🧤"],
+["Axel Blaze","BU",90,"Raimon","Légendaire","#9b3829","#bd3b2d","gold","🔥"],
+["Jude Sharp","MOC",89,"Royal Academy / Raimon","Légendaire","#563a2e","#574d89","gold","🎯"],
+["Shawn Frost","BU",91,"Alpine / Raimon","Légendaire","#d5e8ed","#4b91ba","ice","❄️"],
+["Nathan Swift","DG",86,"Raimon","Épique","#a68a45","#326b9a","epic","💨"],
+["Kevin Dragonfly","BU",84,"Raimon","Or","#28313c","#386b9d","gold","⚡"],
+["Jack Wallside","DC",84,"Raimon","Or","#533e2d","#4a6991","gold","🛡️"],
+["Bobby Shearer","DC",82,"Raimon / Royal Academy","Or","#69442f","#3f7b8e","gold","🛡️"],
+["Erik Eagle","MOC",87,"Unicorn / Raimon","Épique","#b58b54","#a84d35","epic","⚽"],
+["Tod Ironside","DD",80,"Raimon","Argent","#8b543a","#417a69","silver","🛡️"],
+["Steve Grim","MC",81,"Raimon","Argent","#d4a36a","#326b9a","silver","⚽"],
+["Maxwell Carson","AD",83,"Raimon","Or","#d9a85d","#326b9a","gold","⭐"],
+["Sam Kincaid","MC",78,"Raimon","Argent","#7c5039","#3f6b8a","silver","⚽"],
+["Jim Wraith","DC",77,"Raimon","Argent","#2b2530","#343b55","silver","🌑"],
+["William Glass","BU",76,"Raimon","Argent","#d9a15e","#4471a0","silver","⚽"],
+["Timmy Saunders","MC",79,"Raimon","Argent","#d2a06b","#477d9a","silver","⚽"],
+["Joseph King","GB",86,"Royal Academy","Épique","#4c3028","#3d527c","epic","🧤"],
+["David Samford","BU",87,"Royal Academy","Épique","#a47b55","#3c4c7b","epic","🎯"],
+["Peter Drent","DC",80,"Royal Academy","Or","#c99a65","#3c4c7b","gold","🛡️"],
+["Derek Swing","MC",81,"Royal Academy","Or","#d6a36b","#3c4c7b","gold","⚽"],
+["Aphrodi","MOC",94,"Zeus","Ultime","#e5c7a2","#f0e2d1","ultimate","✨"],
+["Hermes","BU",88,"Zeus","Épique","#c9a06b","#e8e5c6","epic","⚡"],
+["Poseidon","GB",87,"Zeus","Épique","#b17a50","#e8e5c6","epic","🧤"],
+["Apollo","BU",86,"Zeus","Épique","#e0b27d","#e8e5c6","epic","🔥"],
+["Shawn Frost (Alpine)","BU",89,"Alpine","Épique","#d9e8ee","#4b91ba","ice","❄️"],
+["Thor Stoutberg","DC",86,"Alpine","Épique","#b98762","#4b91ba","ice","🛡️"],
+["Scotty Banyan","MC",82,"Alpine","Or","#d5a26c","#4b91ba","gold","⚽"],
+["Darren LaChance","GB",85,"Kirkwood","Épique","#bd865e","#a44c34","epic","🧤"],
+["Bobby Shearer (Kirkwood)","DC",80,"Kirkwood","Or","#9a6548","#a44c34","gold","🛡️"],
+["Cédric","BU",84,"Kirkwood","Or","#d2a16d","#a44c34","gold","🔥"],
+["Samford","MOC",85,"Occult","Épique","#d0a078","#40304e","epic","🌙"],
+["Mysterious","GB",82,"Occult","Or","#8c6b5c","#40304e","gold","🧤"],
+["Bramble","DC",81,"Occult","Or","#d2a06b","#40304e","gold","🌑"],
+["Harley","BU",84,"Farm","Or","#b77c52","#4d8150","gold","🌾"],
+["Terry","MC",80,"Farm","Argent","#d5a16d","#4d8150","silver","⚽"],
+["Faux Mark","GB",88,"Faux Raimon","Épique","#d5a06b","#343b55","epic","🧤"],
+["Faux Axel","BU",88,"Faux Raimon","Épique","#a36d53","#343b55","epic","🔥"],
+["Faux Jude","MOC",86,"Faux Raimon","Épique","#d0a16b","#343b55","epic","🎯"],
+["Reize","BU",90,"Gemini Storm","Légendaire","#b38b6c","#8a4c89","epic","☄️"],
+["Gazel","BU",91,"Diamond Dust","Légendaire","#d8e8f0","#4b91ba","ice","❄️"],
+["Burn","BU",91,"Prominence","Légendaire","#b36b4c","#9d392a","ultimate","🔥"],
+["Desarm","GB",89,"Epsilon","Épique","#c9a17c","#444b67","epic","🧤"]
+];
+const labels=["VIT","TIR","PAS","DRI","DEF","PHY"];
+function makeStats(ovr,i){return [ovr+(i%5)-2,ovr+((i*3)%7)-3,ovr+((i*2)%5)-2,ovr+((i*5)%7)-3,ovr+((i*7)%5)-2,ovr+((i*4)%7)-3].map(v=>Math.max(45,Math.min(99,v)))}
+const catalog=data.map((x,i)=>({id:"p"+i,name:x[0],pos:x[1],ovr:x[2],team:x[3],rarity:x[4],hair:x[5],shirt:x[6],style:x[7],icon:x[8],stats:makeStats(x[2],i)}));
+function freshPlayer(p){return {...p,uid:p.uid||("u"+Math.random().toString(36).slice(2,9))}}
+let players;
+try{players=JSON.parse(localStorage.getItem("inazumaPlayers")||"null")}catch(e){players=null}
+if(!Array.isArray(players)||!players.length) players=catalog.slice(0,11).map(freshPlayer);
+players=players.map((p,i)=>{
+ const found=catalog.find(c=>c.name===p.name)||catalog[i%catalog.length];
+ return freshPlayer({...found,...p,team:p.team||found.team,stats:Array.isArray(p.stats)?p.stats:found.stats});
+});
+let coins=Number(localStorage.getItem("inazumaCoins")||10000);
+let lineup=JSON.parse(localStorage.getItem("inazumaLineup")||"null")||Array(11).fill(null);
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem("inazumaPlayers",JSON.stringify(players));localStorage.setItem("inazumaCoins",coins);localStorage.setItem("inazumaLineup",JSON.stringify(lineup))}
-function rarityClass(r){return r==="Légendaire"?"gold":r==="Ultime"?"ultimate":r==="Épique"?"epic":"silver"}
-function portrait(p){return p.img?`<img src="${p.img}" alt="${p.name}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'⚡'}))">`:`<span class="fallback">${p.pos==="GB"?"🧤":p.pos==="BU"?"⚽":"⚡"}</span>`}
-function cardHTML(p,i){return `<article class="card ${rarityClass(p.rarity)}" data-i="${i}"><div class="top"><div><div class="ovr">${p.ovr}</div>${p.pos}</div><span>⚡</span></div><div class="portrait">${portrait(p)}</div><div class="name">${p.name}</div><div class="team">${p.team}</div><div class="stats">${p.stats.map((v,j)=>`<div><b>${v}</b>${["VIT","TIR","PAS","DRI","DEF","PHY"][j]}</div>`).join("")}</div><div class="rarity">${p.rarity.toUpperCase()}</div></article>`}
-function draw(){ $("coins").textContent="🪙 "+coins.toLocaleString("fr-FR");let q=$("search").value.toLowerCase(),tf=$("teamFilter").value;let shown=players.map((p,i)=>({p,i})).filter(o=>(o.p.name.toLowerCase().includes(q)||o.p.team.toLowerCase().includes(q))&&(!tf||o.p.team===tf));$("count").textContent=players.length+" joueurs dans ta collection";$("collection").innerHTML=shown.map(o=>cardHTML(o.p,o.i)).join("")||'<p class="muted">Aucun joueur trouvé.</p>';document.querySelectorAll(".card").forEach(el=>el.onclick=()=>details(+el.dataset.i));drawTeam();drawMarket()}
-function details(i){let p=players[i];$("details").className="show";$("details").innerHTML=`<b>${p.name} · ${p.ovr} GEN</b><p class="muted">${p.team} · ${p.pos} · ${p.rarity}</p><div class="statgrid">${["Vitesse","Tir","Passe","Dribble","Défense","Physique"].map((n,j)=>`<div><b>${p.stats[j]}</b>${n}</div>`).join("")}</div>`}
-function drawTeam(){let slots=["GB","DD","DC","DC","DG","MDC","MC","MOC","AD","BU","AG"];$("pitch").innerHTML=slots.map((pos,i)=>{let p=players.find(x=>x.id===lineup[i])||players.find(x=>x.name===lineup[i]);return `<div class="player"><b>${p?p.ovr:pos}</b>${p?p.name:"Poste libre"}<br>${pos}<button onclick="choosePlayer(${i})">CHOISIR</button></div>`}).join("");let picked=slots.map((_,i)=>players.find(x=>x.id===lineup[i])||players.find(x=>x.name===lineup[i])).filter(Boolean);$("teamRating").textContent=picked.length?`Note moyenne : ${Math.round(picked.reduce((a,p)=>a+p.ovr,0)/picked.length)} · ${picked.length}/11 joueurs`:"Aucun joueur sélectionné."}
-window.choosePlayer=i=>{let options=players.map((p,j)=>`${j+1}. ${p.name} (${p.pos} · ${p.ovr})`).join("\n");let answer=prompt("Choisis un numéro de joueur :\n"+options);let n=Number(answer)-1;if(answer!==null&&players[n]){lineup[i]=players[n].id;save();drawTeam()}}
-function drawMarket(){let owned=new Set(players.map(p=>p.id));$("marketList").innerHTML=data.filter(p=>!owned.has(p.id)).map(p=>`<div class="marketrow"><span><b>${p.name}</b><br>${p.team} · ${p.pos} · ${p.ovr} GEN</span><button onclick="buyPlayer(${p.id})">🪙 ${p.ovr*35}</button></div>`).join("")||'<p class="muted">Tous les joueurs du marché sont déjà dans ta collection.</p>'}
-window.buyPlayer=id=>{let p=data.find(x=>x.id===id),price=p.ovr*35;if(coins<price){alert("Pas assez de pièces.");return}if(players.some(x=>x.id===id))return;coins-=price;players.push({...p});save();draw()}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab))});
-$("open").onclick=()=>{if(coins<2000){$("result").textContent="Pas assez de pièces.";return}coins-=2000;let pool=data.filter(p=>!players.some(x=>x.id===p.id));let p=pool[Math.floor(Math.random()*pool.length)]||data[Math.floor(Math.random()*data.length)];players.push({...p});save();draw();$("result").className="show";$("result").innerHTML=`NOUVEAU JOUEUR !<h2>${p.name}</h2>${p.ovr} GEN · ${p.rarity}`};
-$("search").addEventListener("input",draw);$("teamFilter").innerHTML+=[...new Set(data.map(p=>p.team))].map(t=>`<option>${t}</option>`).join("");$("teamFilter").addEventListener("change",draw);draw();
+function portrait(p){
+ const hair=p.hair||"#563a2e",shirt=p.shirt||"#326b9a";
+ const seed=(p.name||"Player").length;
+ const fringe=seed%2?`<path d="M37 64 Q25 25 52 18 Q75 8 91 31 L87 56 Q75 40 66 44 Q52 31 37 64" fill="${hair}"/>`:`<path d="M34 59 Q29 18 62 16 Q95 18 91 61 L81 45 Q67 33 53 48 L39 68Z" fill="${hair}"/>`;
+ return `<svg viewBox="0 0 128 160" xmlns="http://www.w3.org/2000/svg" aria-label="Portrait illustré de ${p.name}">
+ <defs><linearGradient id="jer${seed}" x2="0" y2="1"><stop stop-color="${shirt}"/><stop offset="1" stop-color="#14233d"/></linearGradient></defs>
+ <ellipse cx="64" cy="151" rx="43" ry="7" fill="#071329" opacity=".35"/>
+ <path d="M17 160 Q20 111 47 105 L81 105 Q109 115 112 160Z" fill="url(#jer${seed})"/>
+ <path d="M49 105 L64 123 L79 105 L88 160 L40 160Z" fill="#f3f5fa" opacity=".92"/>
+ <path d="M51 99 L77 99 L82 118 Q64 134 46 118Z" fill="#d89c78"/>
+ <path d="M37 57 Q35 27 64 25 Q94 26 91 62 L86 91 Q80 110 64 111 Q46 107 41 88Z" fill="#edbd98"/>
+ ${fringe}
+ <path d="M39 61 Q48 52 57 59 M71 59 Q82 52 89 61" stroke="#432b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <ellipse cx="51" cy="68" rx="5" ry="4" fill="#fff"/><ellipse cx="77" cy="68" rx="5" ry="4" fill="#fff"/>
+ <circle cx="52" cy="68" r="2.5" fill="#24354c"/><circle cx="77" cy="68" r="2.5" fill="#24354c"/>
+ <path d="M64 70 L61 82 L66 83" stroke="#a56f5b" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M55 92 Q64 98 73 91" stroke="#8c4c4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <path d="M34 51 Q23 32 44 17 Q68 0 91 22 Q104 38 92 59 L87 37 Q72 47 62 34 Q50 48 39 61Z" fill="${hair}"/>
+ <path d="M46 118 L64 130 L82 118" stroke="#f3cb69" stroke-width="4" fill="none"/>
+ <path d="M19 157 Q28 122 42 116 L49 160 M109 157 Q100 122 86 116 L79 160" fill="${shirt}" opacity=".95"/>
+ </svg>`;
+}
+function cardHTML(p,i){return `<article class="card ${p.style||'gold'}" data-i="${i}">
+ <div class="top"><div><div class="ovr">${p.ovr}</div><div class="position">${p.pos}</div></div><span class="rarity-icon">${p.icon||"⚡"}</span></div>
+ <div class="portrait">${portrait(p)}</div><div class="name">${p.name}</div><div class="team">${p.team}</div>
+ <div class="stats">${p.stats.map((v,j)=>`<div><b>${v}</b>${labels[j]}</div>`).join("")}</div><div class="rarity">${p.rarity}</div></article>`}
+function draw(){
+ $("coins").textContent="🪙 "+coins.toLocaleString("fr-FR");
+ const search=$("search").value.toLowerCase(),team=$("teamFilter").value;
+ const shown=players.map((p,i)=>({...p,_i:i})).filter(p=>(!team||p.team===team)&&p.name.toLowerCase().includes(search));
+ $("count").textContent=players.length+" joueurs dans ta collection";
+ $("collection").innerHTML=shown.map(p=>cardHTML(p,p._i)).join("")||'<p class="muted">Aucun joueur trouvé.</p>';
+ document.querySelectorAll(".card").forEach(el=>el.onclick=()=>showDetails(players[+el.dataset.i]));
+ drawPitch();drawMarket();
+}
+function showDetails(p){$("details").className="show";$("details").innerHTML=`<div style="display:flex;gap:12px;align-items:center"><div style="width:110px">${portrait(p)}</div><div><h2>${p.name}</h2><b>${p.ovr} GEN · ${p.pos}</b><p class="muted">${p.team} · ${p.rarity}</p></div></div><div class="statgrid">${["Vitesse","Tir","Passe","Dribble","Défense","Physique"].map((n,j)=>`<div><b>${p.stats[j]}</b>${n}</div>`).join("")}</div>`}
+function drawPitch(){
+ const slots=["GB","DD","DC","DC","DG","MDC","MC","MOC","AD","BU","AG"];
+ $("pitch").innerHTML=slots.map((pos,i)=>{const p=players.find(x=>x.uid===lineup[i]);return `<div class="player"><b>${p?p.ovr:"—"}</b>${p?p.name:"Poste "+(i+1)}<br>${p?p.pos:pos}<button data-slot="${i}">${p?"Remplacer":"Choisir"}</button></div>`}).join("");
+ document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{const i=+b.dataset.slot;let choices=players.map((p,j)=>`${j+1}. ${p.name} (${p.pos}, ${p.ovr})`).join("\n");let answer=prompt("Choisis un joueur en indiquant son numéro :\n"+choices);let n=Number(answer)-1;if(answer!==null&&players[n]){lineup[i]=players[n].uid;save();drawPitch()}});
+ const selected=lineup.map(id=>players.find(p=>p.uid===id)).filter(Boolean);$("teamRating").textContent=selected.length+" / 11 joueurs placés"+(selected.length?" · Note moyenne : "+Math.round(selected.reduce((a,p)=>a+p.ovr,0)/selected.length):"");
+}
+function drawMarket(){const owned=new Set(players.map(p=>p.id));const offers=catalog.filter(p=>!players.some(o=>o.name===p.name)).slice(0,12);$("marketList").innerHTML=offers.map(p=>`<div class="marketrow"><span><b>${p.name}</b><br>${p.team} · ${p.ovr} GEN · ${p.rarity}</span><button data-buy="${p.id}">${p.ovr*35} 🪙</button></div>`).join("")||'<p class="muted">Tous les joueurs proposés sont déjà dans ta collection.</p>';document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const p=catalog.find(x=>x.id===b.dataset.buy),price=p.ovr*35;if(coins<price){alert("Pas assez de pièces.");return}coins-=price;players.push(freshPlayer({...p}));save();draw()})}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab));});
+$("search").addEventListener("input",draw);$("teamFilter").innerHTML='<option value="">Toutes les équipes</option>'+[...new Set(catalog.map(p=>p.team))].map(t=>`<option>${t}</option>`).join("");$("teamFilter").addEventListener("change",draw);
+$("open").onclick=()=>{if(coins<2000){$("result").textContent="Pas assez de pièces.";return}coins-=2000;const p=freshPlayer({...catalog[Math.floor(Math.random()*catalog.length)]});players.push(p);save();draw();$("result").className="show";$("result").innerHTML=`NOUVEAU JOUEUR !<div style="max-width:220px;margin:12px auto">${cardHTML(p,players.length-1)}</div>`};
+draw();
 </script></body></html>
