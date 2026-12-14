@@ -1,162 +1,172 @@
 <!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071329"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Inazuma UT">
-<title>Inazuma Eleven Ultimate Team — V2</title>
+<meta name="theme-color" content="#071329"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Inazuma UT">
+<title>Inazuma Eleven Ultimate Team — Raimon</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#235a88,#071329 68%);color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-main{max-width:760px;margin:auto;padding:14px 14px 44px}
-header{padding:18px;border-radius:20px;background:linear-gradient(120deg,#142c50,#105078);border:1px solid #47749c;box-shadow:0 12px 30px #0005}
-small{color:#f3cb69;letter-spacing:1.5px;font-weight:900}.title{font-size:26px;font-weight:950;margin:8px 0}.coins{float:right;color:#f3cb69;background:#07162b;padding:9px;border-radius:12px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}button,input,select{font:inherit}button{border:1px solid #29466e;border-radius:12px;padding:12px 8px;background:#142440;color:white;font-weight:800;cursor:pointer}button.active{background:#f3cb69;color:#15233a}
-section{display:none}section.active{display:block}h2{font-size:21px}.muted{color:#a9bad3;font-size:13px}
-.toolbar{display:flex;gap:8px;margin:12px 0}.toolbar input,.toolbar select{min-width:0;flex:1;background:#0d1d35;color:white;border:1px solid #355477;border-radius:10px;padding:11px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.card{padding:9px;border-radius:17px;color:#17253b;background:linear-gradient(145deg,#fff5c9,#e6bd63 40%,#98651f);border:2px solid #ffe6a0;box-shadow:0 8px 20px #0007;cursor:pointer;overflow:hidden}
-.card.silver{background:linear-gradient(145deg,#fff,#c6d3e6 45%,#7188a8);border-color:#e5f1ff}
-.card.epic{background:linear-gradient(145deg,#f5dcff,#a46bc9 48%,#40215f);border-color:#f1d2ff;color:#20142d}
-.card.ice{background:linear-gradient(145deg,#f1ffff,#a8e3f2 45%,#4c91b9);border-color:#d8f8ff}
-.card.ultimate{background:linear-gradient(145deg,#fff4a8,#f08b35 45%,#8c263b);border-color:#fff1b0}
-.card.gold{background:linear-gradient(145deg,#fff5c9,#e6bd63 40%,#98651f);border-color:#ffe6a0}
-.top{display:flex;justify-content:space-between;font-weight:950}.ovr{font-size:30px;line-height:1}.position{font-size:14px;margin-top:5px}.rarity-icon{font-size:20px}
-.portrait{height:150px;margin:8px 0;border-radius:12px;background:radial-gradient(circle at 50% 25%,#93c7ed,#31577e 60%,#12243e);overflow:hidden;position:relative}
-.portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff22 48%,transparent 65%);pointer-events:none}
-.portrait svg{width:100%;height:100%;display:block}
-.name{text-align:center;font-size:15px;font-weight:950;min-height:34px;display:flex;align-items:center;justify-content:center}
-.team{text-align:center;font-size:9px;letter-spacing:.7px;margin:3px;min-height:12px;text-transform:uppercase}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;border-top:1px solid #17253b55;padding-top:7px;margin-top:7px;font-size:9px;font-weight:900}
-.stats b{display:block;font-size:14px}.rarity{text-align:center;font-size:9px;font-weight:950;letter-spacing:1px;margin-top:7px}
-.pitch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:linear-gradient(#16734e,#0c493b);padding:12px;border:2px solid #4d9b78;border-radius:16px}
-.player{background:#1b3153;border:1px solid #b7c9e6;border-radius:9px;padding:8px;text-align:center;font-size:10px;min-height:72px}
-.player b{display:block;font-size:18px;color:#f3cb69}.player button{margin-top:5px;padding:5px;font-size:10px;width:100%}
-.box{padding:22px;text-align:center;border-radius:18px;background:linear-gradient(140deg,#79551c,#34214d 65%,#142b50);border:1px solid #d5b45e}
-.pack{font-size:60px}.action{width:100%;margin-top:12px;background:linear-gradient(100deg,#168fc4,#2365b9)}
-#details,#result{display:none;background:#10213c;border:1px solid #29466e;padding:14px;border-radius:13px;margin-top:12px}
-#details.show,#result.show{display:block}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.statgrid div{background:#0b1830;padding:9px;border-radius:8px;text-align:center;font-size:11px}.statgrid b{display:block;font-size:18px}
-.marketrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#10213c;border:1px solid #29466e;border-radius:12px;margin:8px 0;font-size:13px}
-.marketrow button{padding:8px 10px}.teamtag{display:inline-block;background:#10213c;border:1px solid #355477;border-radius:99px;padding:5px 9px;margin:3px;font-size:10px;color:#d9e8ff}
-footer{text-align:center;color:#7890ad;font-size:10px;margin:20px}
-@media(max-width:370px){nav{grid-template-columns:repeat(2,1fr)}.portrait{height:130px}.grid{gap:8px}.card{padding:7px}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#235a88,#071329 68%);color:#f5f8ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:900px;margin:auto;padding:14px 14px 44px}header{padding:18px;border-radius:20px;background:linear-gradient(120deg,#142c50,#105078);border:1px solid #47749c;box-shadow:0 12px 30px #0005}.eyebrow{color:#f3cb69;letter-spacing:1.5px;font-weight:900;font-size:11px}.title{font-size:27px;font-weight:950;margin:8px 0}.coins{float:right;color:#f3cb69;background:#07162b;padding:9px;border-radius:12px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0}button,input,select{font:inherit}button{border:1px solid #29466e;border-radius:12px;padding:12px 8px;background:#142440;color:white;font-weight:800;cursor:pointer}button.active{background:#f3cb69;color:#15233a}section{display:none}section.active{display:block}h2{font-size:21px}.muted{color:#a9bad3;font-size:13px}.toolbar{display:flex;gap:8px;margin:12px 0}.toolbar input,.toolbar select{min-width:0;flex:1;background:#0d1d35;color:white;border:1px solid #355477;border-radius:10px;padding:11px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.player-card{border:0;background:transparent;padding:0;overflow:hidden;border-radius:12px;box-shadow:0 8px 20px #0006;display:block;width:100%}.player-card img{display:block;width:100%;height:auto}.pitch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,auto);gap:8px;background:repeating-linear-gradient(0deg,#0c6042 0,#0c6042 25%,#0e704b 25%,#0e704b 50%);background-size:100% 160px;padding:14px;border:2px solid #8bc7a4;border-radius:16px;position:relative}.player{background:#142b49eF;border:1px solid #b7c9e6;border-radius:9px;padding:7px 5px;text-align:center;font-size:10px;min-height:90px;display:flex;flex-direction:column;justify-content:center;gap:4px}.player b{display:block;font-size:18px;color:#f3cb69}.player select{width:100%;min-width:0;background:#0b1830;color:white;border:1px solid #6686ad;border-radius:7px;padding:6px 2px;font-size:10px}.player .slotpos{font-size:10px;color:#f3cb69;font-weight:900}.player .chosen{font-size:11px;min-height:26px;overflow-wrap:anywhere}.team-manager{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;padding:12px;background:#10213c;border:1px solid #29466e;border-radius:12px}.team-manager select{flex:1;min-width:150px;background:#0d1d35;color:white;border:1px solid #6686ad;border-radius:10px;padding:11px}.team-manager button{padding:10px 12px}.formation-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.formation-toolbar label{font-size:13px;font-weight:800}.formation-toolbar select{flex:1;min-width:190px;background:#0d1d35;color:white;border:1px solid #6686ad;border-radius:10px;padding:12px}.pitch .player{grid-column:var(--col);grid-row:var(--row)}.team-help{margin:10px 0;padding:10px 12px;border-radius:10px;background:#10213c;border:1px solid #29466e;font-size:12px;color:#c7d7ed}.bench-title{margin:18px 0 8px;font-size:17px}.bench{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.bench-slot{min-width:0;background:#142b49;border:1px solid #6686ad;border-radius:10px;padding:9px;text-align:center}.bench-slot b{display:block;color:#f3cb69;font-size:12px;margin-bottom:6px}.bench-slot select{width:100%;min-width:0;background:#0b1830;color:white;border:1px solid #6686ad;border-radius:7px;padding:7px 3px;font-size:11px}.bench-slot span{display:block;font-size:11px;overflow-wrap:anywhere;min-height:26px;margin-bottom:5px}.box{padding:22px;text-align:center;border-radius:18px;background:linear-gradient(140deg,#79551c,#34214d 65%,#142b50);border:1px solid #d5b45e}.pack{font-size:60px}.action{width:100%;margin-top:12px;background:linear-gradient(100deg,#168fc4,#2365b9)}#details{display:none;position:fixed;inset:0;z-index:20;background:#020817dd;padding:18px;overflow-y:auto;align-items:center;justify-content:center}#details.show{display:flex}#result{display:none;background:#10213c;border:1px solid #29466e;padding:14px;border-radius:13px;margin-top:12px}#result.show{display:block}.detail-panel{position:relative;width:min(760px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;background:linear-gradient(145deg,#142b4b,#08172d);border:1px solid #6686ad;border-radius:18px;padding:18px;box-shadow:0 20px 70px #000b}.detail-layout{display:grid;grid-template-columns:minmax(0,280px) 1fr;gap:18px;align-items:start}.detail-layout img{width:100%;height:auto;border-radius:8px}.detail-close{float:right;background:#263d5e;padding:8px 12px}.detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.detail-head h2{margin:8px 0}.detail-note{color:#a9bad3;font-size:12px;margin-top:14px}.positions-info{margin:12px 0;padding:10px;background:#0b1830;border:1px solid #29466e;border-radius:9px;font-size:12px}.positions-info p{margin:5px 0 9px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.statgrid div{background:#0b1830;padding:9px;border-radius:8px;text-align:center;font-size:11px}.statgrid b{display:block;font-size:18px}.marketrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#10213c;border:1px solid #29466e;border-radius:12px;margin:8px 0;font-size:13px}.marketrow button{padding:8px 10px}.market-tabs{display:flex;gap:8px;margin:12px 0}.market-tabs button{flex:1}.market-tabs button.active{background:#f3cb69;color:#15233a}.market-note{padding:11px 13px;background:#10213c;border:1px solid #29466e;border-radius:11px;color:#c7d7ed;font-size:12px;margin:10px 0}.marketrow .price{color:#f3cb69;font-weight:900;white-space:nowrap}.marketrow .sell{background:#6b2935;border-color:#a34c5b}.marketrow img{width:48px;height:auto;border-radius:5px;flex-shrink:0}.pack-shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.pack-option{background:linear-gradient(155deg,#173b63,#10213c);border:1px solid #52749b;border-radius:15px;padding:14px 10px;text-align:center;min-width:0}.pack-option .pack-icon{font-size:42px}.pack-option h3{font-size:15px;margin:8px 0}.pack-option p{font-size:12px;color:#c4d5eb;min-height:34px}.pack-option .price{display:block;color:#f3cb69;font-weight:950;margin:10px 0}.pack-option button{width:100%;background:linear-gradient(100deg,#168fc4,#2365b9)}.pack-option button:disabled{opacity:.45;cursor:not-allowed}.pack-results{display:none;margin-top:16px;padding:14px;border:1px solid #52749b;border-radius:15px;background:#0b1b32}.pack-results.show{display:block}.pack-results h3{text-align:center;color:#f3cb69}.pack-reveal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;align-items:start}.pack-reveal{opacity:0;transform:translateY(12px) scale(.96);transition:opacity .35s ease,transform .35s ease;text-align:center;min-width:0}.pack-reveal.visible{opacity:1;transform:translateY(0) scale(1)}.pack-reveal img{width:100%;height:auto;border-radius:8px;box-shadow:0 8px 22px #0008}.pack-reveal.high img{outline:3px solid #f3cb69;box-shadow:0 0 22px #f3cb6980,0 8px 22px #0008}.pack-reveal b{display:block;margin-top:6px;font-size:12px}.pack-reveal span{font-size:11px;color:#f3cb69}.pack-foot{font-size:12px;color:#a9bad3;text-align:center;margin-top:10px}@media(max-width:520px){.pack-shop{grid-template-columns:1fr}.pack-option{display:grid;grid-template-columns:56px 1fr;gap:0 10px;text-align:left;align-items:center}.pack-option .pack-icon{grid-row:1/4}.pack-option h3{margin:0}.pack-option p{min-height:0;margin:4px 0}.pack-option .price{margin:4px 0}.pack-option button{grid-column:2}}.market-player{display:flex;align-items:center;gap:10px;min-width:0}.market-player span{overflow-wrap:anywhere}.teamtag{display:inline-block;background:#10213c;border:1px solid #355477;border-radius:99px;padding:5px 9px;margin:3px;font-size:10px;color:#d9e8ff}footer{text-align:center;color:#7890ad;font-size:10px;margin:20px}@media(max-width:520px){.bench{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{gap:8px}.detail-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.detail-panel{padding:12px}.statgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){nav{grid-template-columns:repeat(3,1fr)}}@media(max-width:370px){nav{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><main>
-<header><small>COLLECTION ÉTENDUE · SAISONS 1 À 3</small><span class="coins" id="coins">🪙 10 000</span><div class="title">INAZUMA ELEVEN</div><small>ULTIMATE TEAM · VERSION 2</small><p>⚡ Collectionne les joueurs de toutes les équipes</p></header>
-<nav>
-<button class="active" data-tab="cards">🃏 Cartes</button><button data-tab="team">⚽ Équipe</button><button data-tab="packs">🎁 Packs</button><button data-tab="market">🛒 Marché</button>
-</nav>
-<section id="cards" class="active"><h2>Ma collection</h2><p class="muted" id="count"></p>
-<div class="toolbar"><input id="search" placeholder="Rechercher un joueur…"><select id="teamFilter"><option value="">Toutes les équipes</option></select></div>
-<div class="grid" id="collection"></div><div id="details"></div></section>
-<section id="team"><h2>Mon équipe · 4-3-3</h2><p class="muted">Appuie sur un poste pour choisir ou remplacer un joueur.</p><div class="pitch" id="pitch"></div><p id="teamRating" class="muted"></p></section>
-<section id="packs"><h2>Boutique</h2><div class="box"><div class="pack">🎁</div><h2>PACK ÉTOILE</h2><p>Un joueur aléatoire parmi toutes les équipes · 2 000 pièces</p><button class="action" id="open">OUVRIR LE PACK</button></div><div id="result"></div></section>
-<section id="market"><h2>Marché des transferts</h2><p class="muted">Achète de nouveaux joueurs avec tes pièces.</p><div id="marketList"></div></section>
-<footer>VERSION 2 · Illustrations originales stylisées · Jeu fan non officiel et non commercial.</footer>
-</main>
-<script>
-const data=[
-["Mark Evans","GB",91,"Raimon","Légendaire","#263c55","#e6a52e","gold","🧤"],
-["Axel Blaze","BU",90,"Raimon","Légendaire","#9b3829","#bd3b2d","gold","🔥"],
-["Jude Sharp","MOC",89,"Royal Academy / Raimon","Légendaire","#563a2e","#574d89","gold","🎯"],
-["Shawn Frost","BU",91,"Alpine / Raimon","Légendaire","#d5e8ed","#4b91ba","ice","❄️"],
-["Nathan Swift","DG",86,"Raimon","Épique","#a68a45","#326b9a","epic","💨"],
-["Kevin Dragonfly","BU",84,"Raimon","Or","#28313c","#386b9d","gold","⚡"],
-["Jack Wallside","DC",84,"Raimon","Or","#533e2d","#4a6991","gold","🛡️"],
-["Bobby Shearer","DC",82,"Raimon / Royal Academy","Or","#69442f","#3f7b8e","gold","🛡️"],
-["Erik Eagle","MOC",87,"Unicorn / Raimon","Épique","#b58b54","#a84d35","epic","⚽"],
-["Tod Ironside","DD",80,"Raimon","Argent","#8b543a","#417a69","silver","🛡️"],
-["Steve Grim","MC",81,"Raimon","Argent","#d4a36a","#326b9a","silver","⚽"],
-["Maxwell Carson","AD",83,"Raimon","Or","#d9a85d","#326b9a","gold","⭐"],
-["Sam Kincaid","MC",78,"Raimon","Argent","#7c5039","#3f6b8a","silver","⚽"],
-["Jim Wraith","DC",77,"Raimon","Argent","#2b2530","#343b55","silver","🌑"],
-["William Glass","BU",76,"Raimon","Argent","#d9a15e","#4471a0","silver","⚽"],
-["Timmy Saunders","MC",79,"Raimon","Argent","#d2a06b","#477d9a","silver","⚽"],
-["Joseph King","GB",86,"Royal Academy","Épique","#4c3028","#3d527c","epic","🧤"],
-["David Samford","BU",87,"Royal Academy","Épique","#a47b55","#3c4c7b","epic","🎯"],
-["Peter Drent","DC",80,"Royal Academy","Or","#c99a65","#3c4c7b","gold","🛡️"],
-["Derek Swing","MC",81,"Royal Academy","Or","#d6a36b","#3c4c7b","gold","⚽"],
-["Aphrodi","MOC",94,"Zeus","Ultime","#e5c7a2","#f0e2d1","ultimate","✨"],
-["Hermes","BU",88,"Zeus","Épique","#c9a06b","#e8e5c6","epic","⚡"],
-["Poseidon","GB",87,"Zeus","Épique","#b17a50","#e8e5c6","epic","🧤"],
-["Apollo","BU",86,"Zeus","Épique","#e0b27d","#e8e5c6","epic","🔥"],
-["Shawn Frost (Alpine)","BU",89,"Alpine","Épique","#d9e8ee","#4b91ba","ice","❄️"],
-["Thor Stoutberg","DC",86,"Alpine","Épique","#b98762","#4b91ba","ice","🛡️"],
-["Scotty Banyan","MC",82,"Alpine","Or","#d5a26c","#4b91ba","gold","⚽"],
-["Darren LaChance","GB",85,"Kirkwood","Épique","#bd865e","#a44c34","epic","🧤"],
-["Bobby Shearer (Kirkwood)","DC",80,"Kirkwood","Or","#9a6548","#a44c34","gold","🛡️"],
-["Cédric","BU",84,"Kirkwood","Or","#d2a16d","#a44c34","gold","🔥"],
-["Samford","MOC",85,"Occult","Épique","#d0a078","#40304e","epic","🌙"],
-["Mysterious","GB",82,"Occult","Or","#8c6b5c","#40304e","gold","🧤"],
-["Bramble","DC",81,"Occult","Or","#d2a06b","#40304e","gold","🌑"],
-["Harley","BU",84,"Farm","Or","#b77c52","#4d8150","gold","🌾"],
-["Terry","MC",80,"Farm","Argent","#d5a16d","#4d8150","silver","⚽"],
-["Faux Mark","GB",88,"Faux Raimon","Épique","#d5a06b","#343b55","epic","🧤"],
-["Faux Axel","BU",88,"Faux Raimon","Épique","#a36d53","#343b55","epic","🔥"],
-["Faux Jude","MOC",86,"Faux Raimon","Épique","#d0a16b","#343b55","epic","🎯"],
-["Reize","BU",90,"Gemini Storm","Légendaire","#b38b6c","#8a4c89","epic","☄️"],
-["Gazel","BU",91,"Diamond Dust","Légendaire","#d8e8f0","#4b91ba","ice","❄️"],
-["Burn","BU",91,"Prominence","Légendaire","#b36b4c","#9d392a","ultimate","🔥"],
-["Desarm","GB",89,"Epsilon","Épique","#c9a17c","#444b67","epic","🧤"]
-];
-const labels=["VIT","TIR","PAS","DRI","DEF","PHY"];
-function makeStats(ovr,i){return [ovr+(i%5)-2,ovr+((i*3)%7)-3,ovr+((i*2)%5)-2,ovr+((i*5)%7)-3,ovr+((i*7)%5)-2,ovr+((i*4)%7)-3].map(v=>Math.max(45,Math.min(99,v)))}
-const catalog=data.map((x,i)=>({id:"p"+i,name:x[0],pos:x[1],ovr:x[2],team:x[3],rarity:x[4],hair:x[5],shirt:x[6],style:x[7],icon:x[8],stats:makeStats(x[2],i)}));
-function freshPlayer(p){return {...p,uid:p.uid||("u"+Math.random().toString(36).slice(2,9))}}
-let players;
-try{players=JSON.parse(localStorage.getItem("inazumaPlayers")||"null")}catch(e){players=null}
-if(!Array.isArray(players)||!players.length) players=catalog.slice(0,11).map(freshPlayer);
-players=players.map((p,i)=>{
- const found=catalog.find(c=>c.name===p.name)||catalog[i%catalog.length];
- return freshPlayer({...found,...p,team:p.team||found.team,stats:Array.isArray(p.stats)?p.stats:found.stats});
-});
-let coins=Number(localStorage.getItem("inazumaCoins")||10000);
-let lineup=JSON.parse(localStorage.getItem("inazumaLineup")||"null")||Array(11).fill(null);
+<header><span class="coins" id="coins">∞ IC · ADMIN</span><div class="eyebrow">COLLECTION OFFICIELLE DU JEU FAN · SAISON 1</div><div class="title">INAZUMA ELEVEN</div><div class="eyebrow">ULTIMATE TEAM · ÉQUIPE RAIMON</div><p>Compte Administrateur local · 15 cartes Raimon au démarrage · IC illimités · sans récompense de bienvenue.</p></header>
+<nav><button class="active" data-tab="cards">Cartes</button><button data-tab="team">Équipe</button><button data-tab="packs">Packs</button><button data-tab="market">Marché</button><button data-tab="daily">Connexion</button></nav>
+<section id="cards" class="active"><h2>Collection Raimon</h2><p class="muted" id="count"></p><div class="toolbar"><input id="search" placeholder="Rechercher un joueur…"><select id="positionFilter"><option value="">Tous les postes</option></select></div><div class="grid" id="collection"></div><div id="details" role="dialog" aria-modal="true" aria-label="Détails du joueur" onclick="if(event.target===this)closeDetails()"></div></section>
+<section id="team"><h2>Mes équipes</h2><p class="muted">Crée plusieurs équipes indépendantes, chacune avec sa formation, ses titulaires et son banc.</p><div class="team-manager"><label for="teamSelect">Équipe active</label><select id="teamSelect" aria-label="Choisir une équipe"></select><button id="newTeam" type="button">+ Créer</button><button id="renameTeam" type="button">Renommer</button><button id="deleteTeam" type="button">Supprimer</button></div><div class="formation-toolbar"><label for="formationSelect">Formation</label><select id="formationSelect"></select></div><div class="team-help">Chaque joueur ne peut être placé qu’une seule fois. Les choix sont filtrés selon les postes principal et secondaires validés. Chaque formation garde sa propre composition.</div><div class="pitch" id="pitch"></div><p id="teamRating" class="muted"></p><div class="market-note" id="chemistryPanel"><b>Collectif</b><p id="chemistryScore" class="muted">0 / 33</p><div id="chemistryDetails" class="muted"></div></div><h3 class="bench-title">Banc des remplaçants · 7 places</h3><p class="muted" id="benchSummary">Jusqu’à 7 remplaçants, choisis parmi ta collection.</p><div class="bench" id="bench"></div><button id="clearTeam" class="action" type="button">Vider la composition</button></section>
+<section id="packs"><h2>Boutique de packs Or</h2><p class="muted">Toutes les cartes disponibles sont Or. Les packs tirent au hasard parmi les 15 joueurs Raimon. Les doublons sont possibles et chaque carte obtenue rejoint ta collection.</p><div class="pack-shop"><article class="pack-option"><div class="pack-icon">🥇</div><h3>Pack Or</h3><p>1 joueur Or aléatoire</p><span class="price">Gratuit · Admin</span><button type="button" data-pack="gold">Ouvrir</button></article><article class="pack-option"><div class="pack-icon">🎁</div><h3>Pack Or Premium</h3><p>3 joueurs Or aléatoires</p><span class="price">Gratuit · Admin</span><button type="button" data-pack="premium">Ouvrir</button></article><article class="pack-option"><div class="pack-icon">✨</div><h3>Pack Or Rare</h3><p>5 joueurs Or aléatoires · animation spéciale pour les notes de 88+</p><span class="price">Gratuit · Admin</span><button type="button" data-pack="rare">Ouvrir</button></article></div><div class="market-note"><b>Probabilités par joueur tiré</b><div style="overflow-x:auto;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center"><thead><tr><th style="padding:7px;text-align:left">Note</th><th>Pack Or</th><th>Premium</th><th>Or Rare</th></tr></thead><tbody><tr><td style="padding:7px;text-align:left">80–82</td><td>55 %</td><td>40 %</td><td>20 %</td></tr><tr><td style="padding:7px;text-align:left">83–85</td><td>30 %</td><td>35 %</td><td>35 %</td></tr><tr><td style="padding:7px;text-align:left">86–88</td><td>12 %</td><td>20 %</td><td>35 %</td></tr><tr><td style="padding:7px;text-align:left">89–90</td><td>3 %</td><td>5 %</td><td>10 %</td></tr></tbody></table></div><p class="muted" style="margin-bottom:0">Les chances s'appliquent à chaque joueur tiré. Le joueur est ensuite choisi au hasard parmi les cartes de la tranche obtenue.</p></div><div class="pack-results" id="packResults" aria-live="polite"></div></section>
+<section id="market"><h2>Marché des transferts</h2><p class="muted">Achète des joueurs pour compléter ta collection ou vends les cartes dont tu ne veux plus.</p><div class="market-note">Les prix sont calculés selon la note générale. Un joueur placé dans une équipe (titulaire ou remplaçant, dans n’importe quelle formation) doit d’abord être retiré de toutes tes compositions avant d’être vendu.</div><div class="market-tabs"><button class="active" data-market-tab="buy">Acheter</button><button data-market-tab="sell">Vendre</button></div><div id="marketBuy"><p class="muted" id="marketBuyInfo"></p><div id="marketList"></div></div><div id="marketSell" style="display:none"><p class="muted" id="marketSellInfo"></p><div id="sellList"></div></div></section>
+<section id="daily"><h2>Calendrier de connexion</h2><p class="muted">Un cycle de 7 jours. Une récompense peut être récupérée toutes les 24 heures. Si tu manques une journée complète, le cycle repart au jour 1. Le compte Administrateur conserve ses avantages de test et ne reçoit pas de cadeau de bienvenue.</p><div class="market-note"><b id="dailyStatus">Récompense quotidienne</b><p id="dailyInfo" class="muted"></p><div id="dailyCalendar" class="pack-shop"></div><button id="claimDaily" class="action" type="button">Récupérer la récompense</button></div></section>
+<footer>Cartes Raimon validées · Images originales intégrées sans retouche · Jeu fan non officiel et non commercial.</footer>
+</main><script>
+const roster=[
+{id:'maxwell-carson',name:'Maxwell Carson',pos:'MC',ovr:83,stats:[76,65,82,80,68,74],flag:'Japon',},
+{id:'kevin-dragonfly',name:'Kevin Dragonfly',pos:'BU',ovr:85,stats:[85,87,76,86,48,84],flag:'Japon'},
+{id:'bobby-shearer',name:'Bobby Shearer',pos:'DC',ovr:85,stats:[78,58,74,76,86,82],flag:'États-Unis'},
+{id:'timmy-saunders',name:'Timmy Saunders',pos:'MC',ovr:82,stats:[84,65,79,82,75,68],flag:'Japon'},
+{id:'jude-sharp',name:'Jude Sharp',pos:'MOC',ovr:88,stats:[86,84,92,90,64,78],flag:'Japon'},
+{id:'erik-eagle',name:'Erik Eagle',pos:'MC',ovr:85,stats:[90,88,76,86,48,80],flag:'États-Unis'},
+{id:'steve-grim',name:'Steve Grim',pos:'MG',ovr:82,stats:[78,72,80,78,70,76],flag:'Japon'},
+{id:'sam-kincaid',name:'Sam Kincaid',pos:'MC',ovr:82,stats:[74,68,76,72,70,74],flag:'Japon'},
+{id:'nathan-swift',name:'Nathan Swift',pos:'MD',ovr:86,stats:[94,78,84,89,72,80],flag:'Japon',otherPositions:['AD','DD']},
+{id:'jack-wallside',name:'Jack Wallside',pos:'DC',ovr:83,stats:[70,52,65,68,90,92],flag:'Japon'},
+{id:'mark-evans',name:'Mark Evans',pos:'G',ovr:90,stats:[92,90,86,92,78,90],flag:'Japon',keeper:true,otherPositions:['DC']},
+{id:'axel-blaze',name:'Axel Blaze',pos:'BU',ovr:90,stats:[92,94,82,91,48,86],flag:'Japon'},
+{id:'tod-ironside',name:'Tod Ironside',pos:'DG',ovr:82,stats:[80,68,76,78,82,84],flag:'Japon'},
+{id:'jim-wraith',name:'Jim Wraith',pos:'DD',ovr:82,stats:[82,64,76,78,82,80],flag:'Japon'},
+{id:'william-glass',name:'William Glass',pos:'DC',ovr:80,stats:[74,62,72,74,80,82],flag:'Japon'}
+].map((p,i)=>({...p,id:'r'+i,image:`assets/${p.name.toLowerCase().replaceAll(' ','-')}.jpg`,team:'Raimon',rarity:'Or'}));
+const labels=['VIT','TIR','PAS','DRI','DÉF','PHY'];
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("inazumaPlayers",JSON.stringify(players));localStorage.setItem("inazumaCoins",coins);localStorage.setItem("inazumaLineup",JSON.stringify(lineup))}
-function portrait(p){
- const hair=p.hair||"#563a2e",shirt=p.shirt||"#326b9a";
- const seed=(p.name||"Player").length;
- const fringe=seed%2?`<path d="M37 64 Q25 25 52 18 Q75 8 91 31 L87 56 Q75 40 66 44 Q52 31 37 64" fill="${hair}"/>`:`<path d="M34 59 Q29 18 62 16 Q95 18 91 61 L81 45 Q67 33 53 48 L39 68Z" fill="${hair}"/>`;
- return `<svg viewBox="0 0 128 160" xmlns="http://www.w3.org/2000/svg" aria-label="Portrait illustré de ${p.name}">
- <defs><linearGradient id="jer${seed}" x2="0" y2="1"><stop stop-color="${shirt}"/><stop offset="1" stop-color="#14233d"/></linearGradient></defs>
- <ellipse cx="64" cy="151" rx="43" ry="7" fill="#071329" opacity=".35"/>
- <path d="M17 160 Q20 111 47 105 L81 105 Q109 115 112 160Z" fill="url(#jer${seed})"/>
- <path d="M49 105 L64 123 L79 105 L88 160 L40 160Z" fill="#f3f5fa" opacity=".92"/>
- <path d="M51 99 L77 99 L82 118 Q64 134 46 118Z" fill="#d89c78"/>
- <path d="M37 57 Q35 27 64 25 Q94 26 91 62 L86 91 Q80 110 64 111 Q46 107 41 88Z" fill="#edbd98"/>
- ${fringe}
- <path d="M39 61 Q48 52 57 59 M71 59 Q82 52 89 61" stroke="#432b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
- <ellipse cx="51" cy="68" rx="5" ry="4" fill="#fff"/><ellipse cx="77" cy="68" rx="5" ry="4" fill="#fff"/>
- <circle cx="52" cy="68" r="2.5" fill="#24354c"/><circle cx="77" cy="68" r="2.5" fill="#24354c"/>
- <path d="M64 70 L61 82 L66 83" stroke="#a56f5b" stroke-width="2" fill="none" stroke-linecap="round"/>
- <path d="M55 92 Q64 98 73 91" stroke="#8c4c4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
- <path d="M34 51 Q23 32 44 17 Q68 0 91 22 Q104 38 92 59 L87 37 Q72 47 62 34 Q50 48 39 61Z" fill="${hair}"/>
- <path d="M46 118 L64 130 L82 118" stroke="#f3cb69" stroke-width="4" fill="none"/>
- <path d="M19 157 Q28 122 42 116 L49 160 M109 157 Q100 122 86 116 L79 160" fill="${shirt}" opacity=".95"/>
- </svg>`;
+// Mode administrateur local : crédits illimités, sans pack ni récompense de bienvenue.
+const adminMode=true;
+let coins=Number(localStorage.getItem('raimonCoins')||10000);let players;
+const savedPlayers=localStorage.getItem('raimonPlayers');
+if(savedPlayers===null){players=roster.map(p=>({...p,uid:p.id}));localStorage.setItem('raimonPlayers',JSON.stringify(players));}
+else{try{const parsed=JSON.parse(savedPlayers);players=Array.isArray(parsed)?parsed:[]}catch(e){players=[]}}
+players=players.map(p=>({...roster.find(r=>r.id===p.id)||p,...p}));
+function cardHTML(p,i){return `<button class="player-card" data-player="${i}" aria-label="Voir la carte de ${p.name}"><img src="${p.image}" alt="Carte originale ${p.name}" loading="lazy"></button>`}
+function draw(){ $('coins').textContent=adminMode?'∞ IC · ADMIN':coins.toLocaleString('fr-FR')+' IC';const q=$('search').value.toLowerCase(),pos=$('positionFilter').value;const shown=players.map((p,i)=>({...p,_i:i})).filter(p=>(!pos||p.pos===pos)&&p.name.toLowerCase().includes(q));$('count').textContent=players.length+' cartes dans ta collection';$('collection').innerHTML=shown.map(p=>cardHTML(p,p._i)).join('')||'<p class="muted">Aucun joueur trouvé.</p>';document.querySelectorAll('[data-player]').forEach(b=>b.onclick=()=>details(players[+b.dataset.player]));drawPitch();drawMarket()}
+function quickSellValue(p){if(p.ovr<=82)return 500;if(p.ovr<=85)return 700;if(p.ovr<=88)return 1000;return 1500}
+function details(p){$('details').className='show';$('details').innerHTML=`<div class="detail-panel"><div class="detail-head"><h2>${p.name}</h2><button class="detail-close" onclick="closeDetails()" aria-label="Fermer">✕ Fermer</button></div><div class="detail-layout"><img src="${p.image}" alt="Carte originale de ${p.name}"><div><b style="font-size:20px;color:#f3cb69">${p.ovr} GEN · ${p.pos}</b><p class="muted">${p.team} · ${p.flag}</p><div class="positions-info"><b>Poste principal</b><p>${p.pos}</p>${(p.otherPositions||[]).length?`<b>Autres postes joués dans la série (saisons 1 à 3)</b><p>${p.otherPositions.join(' · ')}</p>`:`<p class="muted">Aucun autre poste confirmé dans la série.</p>`}</div><p class="muted">Statistiques de la carte :</p><div class="statgrid">${p.stats.map((v,i)=>`<div><b>${v}</b>${labels[i]}</div>`).join('')}</div><p class="detail-note">Visuel original conservé. Les statistiques affichées correspondent à cette carte.</p><button class="sell action" type="button" onclick="quickSell('${p.uid}')" ${isUsedInAnyTeam(p.uid)?'disabled title="Retire d’abord ce joueur de toutes tes équipes"':''}>Vente rapide · ${quickSellValue(p).toLocaleString('fr-FR')} IC</button>${isUsedInAnyTeam(p.uid)?'<p class="muted">Retire ce joueur de toutes tes compositions avant de le vendre.</p>':''}</div></div></div>`}function quickSell(uid){const p=players.find(x=>x.uid===uid);if(!p||isUsedInAnyTeam(uid))return;const value=quickSellValue(p);if(!confirm(`Vendre rapidement ${p.name} pour ${value.toLocaleString('fr-FR')} IC ? Cette carte sera retirée de ta collection.`))return;players=players.filter(x=>x.uid!==uid);if(!adminMode)coins+=value;save();closeDetails();draw()}function closeDetails(){$('details').className='';$('details').innerHTML=''}
+const formations={};
+// Les 29 schémas Ultimate Team de FC 27. Les postes FC sont adaptés aux abréviations du jeu.
+const formationDefs=[
+['433','4-3-3',[['G'],['DG','DC','DC','DD'],['MC','MC','MC'],['AG','BU','AD']]],
+['4332','4-3-3 (2) – récupération',[['G'],['DG','DC','DC','DD'],['MC','MDC','MC'],['AG','BU','AD']]],
+['4334','4-3-3 (4) – offensif',[['G'],['DG','DC','DC','DD'],['MC','MOC','MC'],['AG','BU','AD']]],
+['4333','4-3-3 (3) – défensif',[['G'],['DG','DC','DC','DD'],['MDC','MC','MDC'],['AG','BU','AD']]],
+['4335','4-3-3 (5) – faux 9',[['G'],['DG','DC','DC','DD'],['MC','MDC','MC'],['AG','BU','AD']]],
+['4231','4-2-3-1',[['G'],['DG','DC','DC','DD'],['MDC','MDC'],['AG','MOC','AD'],['BU']]],
+['42312','4-2-3-1 (2) – large',[['G'],['DG','DC','DC','DD'],['MDC','MDC'],['MG','MOC','MD'],['BU']]],
+['442','4-4-2',[['G'],['DG','DC','DC','DD'],['MG','MC','MC','MD'],['BU','BU']]],
+['4422','4-4-2 (2) – double pivot',[['G'],['DG','DC','DC','DD'],['MDC','MDC','MG','MD'],['BU','BU']]],
+['4411','4-4-1-1',[['G'],['DG','DC','DC','DD'],['MG','MC','MC','MD'],['MOC'],['BU']]],
+['44112','4-4-1-1 (2)',[['G'],['DG','DC','DC','DD'],['MG','MC','MC','MD'],['MOC'],['BU']]],
+['41212','4-1-2-1-2',[['G'],['DG','DC','DC','DD'],['MDC'],['MG','MD'],['MOC'],['BU','BU']]],
+['412122','4-1-2-1-2 (2) – large',[['G'],['DG','DC','DC','DD'],['MDC'],['MC','MC'],['MOC'],['BU','BU']]],
+['4321','4-3-2-1',[['G'],['DG','DC','DC','DD'],['MC','MC','MC'],['MOC','MOC'],['BU']]],
+['4312','4-3-1-2',[['G'],['DG','DC','DC','DD'],['MC','MC','MC'],['MOC'],['BU','BU']]],
+['4512','4-5-1 (2)',[['G'],['DG','DC','DC','DD'],['MG','MC','MC','MC','MD'],['BU']]],
+['4141','4-1-4-1',[['G'],['DG','DC','DC','DD'],['MDC'],['MG','MC','MC','MD'],['BU']]],
+['4222','4-2-2-2',[['G'],['DG','DC','DC','DD'],['MDC','MDC'],['MOC','MOC'],['BU','BU']]],
+['424','4-2-4',[['G'],['DG','DC','DC','DD'],['MC','MC'],['AG','BU','BU','AD']]],
+['343','3-4-3',[['G'],['DC','DC','DC'],['MG','MC','MC','MD'],['AG','BU','AD']]],
+['3421','3-4-2-1',[['G'],['DC','DC','DC'],['MG','MC','MC','MD'],['MOC','MOC'],['BU']]],
+['3142','3-1-4-2',[['G'],['DC','DC','DC'],['MDC'],['MG','MC','MC','MD'],['BU','BU']]],
+['352','3-5-2',[['G'],['DC','DC','DC'],['MG','MDC','MOC','MDC','MD'],['BU','BU']]],
+['532','5-3-2',[['G'],['DG','DC','DC','DC','DD'],['MC','MDC','MC'],['BU','BU']]],
+['541','5-4-1',[['G'],['DG','DC','DC','DC','DD'],['MG','MC','MC','MD'],['BU']]],
+['5212','5-2-1-2',[['G'],['DG','DC','DC','DC','DD'],['MC','MC'],['MOC'],['BU','BU']]],
+['4132','4-1-3-2',[['G'],['DG','DC','DC','DD'],['MDC'],['MG','MC','MD'],['BU','BU']]],
+['4213','4-2-1-3',[['G'],['DG','DC','DC','DD'],['MDC','MDC'],['MOC'],['AG','BU','AD']]],
+['523','5-2-3',[['G'],['DG','DC','DC','DC','DD'],['MC','MC'],['AG','BU','AD']]],
+['451flat','4-5-1 (1) – plat',[['G'],['DG','DC','DC','DD'],['MG','MC','MC','MC','MD'],['BU']]],
+['4411classic','4-4-1-1 – classique',[['G'],['DG','DC','DC','DD'],['MG','MC','MC','MD'],['MOC'],['BU']]],
+['3511','3-5-1-1',[['G'],['DC','DC','DC'],['MG','MC','MC','MC','MD'],['MOC'],['BU']]],
+['5221','5-2-2-1',[['G'],['DG','DC','DC','DC','DD'],['MC','MC'],['MG','MD'],['BU']]],
+['43212','4-3-2-1 (2)',[['G'],['DG','DC','DC','DD'],['MC','MDC','MC'],['MOC','MOC'],['BU']]],
+['5412','5-4-1 (2) – losange',[['G'],['DG','DC','DC','DC','DD'],['MDC'],['MG','MD'],['MOC'],['BU']]]
+];
+const rowY=[5,4,3,2,1];
+const rowYByCount={6:[5,4,3,2,2,1],5:[5,4,3,2,1],4:[5,4,3,2],3:[5,4,2],2:[5,2],1:[3]};
+for(const [id,name,lines] of formationDefs){
+ const slots=[];
+ lines.forEach((line,ri)=>{const y=(rowYByCount[lines.length]||rowY)[ri]??(5-ri);line.forEach((pos,i)=>{const col=line.length===1?3:line.length===2?(i===0?2:4):line.length===3?[1,3,5][i]:line.length===4?[1,2,4,5][i]:[1,2,3,4,5][i];const label=({G:'Gardien',DG:'Défenseur gauche',DC:'Défenseur central',DD:'Défenseur droit',MDC:'Milieu défensif',MC:'Milieu central',MG:'Milieu gauche',MD:'Milieu droit',MOC:'Milieu offensif',AG:'Ailier gauche',AD:'Ailier droit',BU:'Avant-centre'})[pos];slots.push([pos,label,col,y]);});});
+ formations[id]={name,slots};
 }
-function cardHTML(p,i){return `<article class="card ${p.style||'gold'}" data-i="${i}">
- <div class="top"><div><div class="ovr">${p.ovr}</div><div class="position">${p.pos}</div></div><span class="rarity-icon">${p.icon||"⚡"}</span></div>
- <div class="portrait">${portrait(p)}</div><div class="name">${p.name}</div><div class="team">${p.team}</div>
- <div class="stats">${p.stats.map((v,j)=>`<div><b>${v}</b>${labels[j]}</div>`).join("")}</div><div class="rarity">${p.rarity}</div></article>`}
-function draw(){
- $("coins").textContent="🪙 "+coins.toLocaleString("fr-FR");
- const search=$("search").value.toLowerCase(),team=$("teamFilter").value;
- const shown=players.map((p,i)=>({...p,_i:i})).filter(p=>(!team||p.team===team)&&p.name.toLowerCase().includes(search));
- $("count").textContent=players.length+" joueurs dans ta collection";
- $("collection").innerHTML=shown.map(p=>cardHTML(p,p._i)).join("")||'<p class="muted">Aucun joueur trouvé.</p>';
- document.querySelectorAll(".card").forEach(el=>el.onclick=()=>showDetails(players[+el.dataset.i]));
- drawPitch();drawMarket();
-}
-function showDetails(p){$("details").className="show";$("details").innerHTML=`<div style="display:flex;gap:12px;align-items:center"><div style="width:110px">${portrait(p)}</div><div><h2>${p.name}</h2><b>${p.ovr} GEN · ${p.pos}</b><p class="muted">${p.team} · ${p.rarity}</p></div></div><div class="statgrid">${["Vitesse","Tir","Passe","Dribble","Défense","Physique"].map((n,j)=>`<div><b>${p.stats[j]}</b>${n}</div>`).join("")}</div>`}
+// Un joueur ne peut être utilisé qu'à un poste imprimé sur sa carte ou confirmé comme poste secondaire.
+function eligible(player, position){return player.pos===position || (Array.isArray(player.otherPositions) && player.otherPositions.includes(position));}
+function blankTeam(name){return {id:'team-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),name,formation:'433',lineups:{'433':Array(11).fill(null)},benches:{'433':Array(7).fill(null)}}}
+let teams=[];try{teams=JSON.parse(localStorage.getItem('raimonTeams')||'[]')}catch(e){teams=[]}
+if(!Array.isArray(teams)||!teams.length){let oldFormation=localStorage.getItem('raimonFormation')||'433',oldLineups={},oldBenches={};try{oldLineups=JSON.parse(localStorage.getItem('raimonLineups')||'{}')||{}}catch(e){}try{oldBenches=JSON.parse(localStorage.getItem('raimonBenches')||'{}')||{}}catch(e){}if(!Array.isArray(oldLineups[oldFormation])){let oldLineup=null;try{oldLineup=JSON.parse(localStorage.getItem('raimonLineup')||'null')}catch(e){}oldLineups[oldFormation]=Array.isArray(oldLineup)&&oldLineup.length===11?oldLineup:Array(11).fill(null)}teams=[{...blankTeam('Mon équipe'),formation:oldFormation,lineups:oldLineups,benches:oldBenches}]}
+let activeTeamId=localStorage.getItem('raimonActiveTeam')||teams[0].id;let activeTeam=teams.find(t=>t.id===activeTeamId)||teams[0];activeTeamId=activeTeam.id;
+function normalizeTeam(t){if(!t.lineups||typeof t.lineups!=='object')t.lineups={};if(!t.benches||typeof t.benches!=='object')t.benches={};if(!formations[t.formation])t.formation='433';if(!Array.isArray(t.lineups[t.formation]))t.lineups[t.formation]=Array(11).fill(null);if(!Array.isArray(t.benches[t.formation]))t.benches[t.formation]=Array(7).fill(null);return t}teams=teams.map(normalizeTeam);activeTeam=teams.find(t=>t.id===activeTeamId)||teams[0];
+let formation=activeTeam.formation,lineups=activeTeam.lineups,benches=activeTeam.benches,lineup=lineups[formation],bench=benches[formation];
+function syncTeam(){activeTeam.formation=formation;activeTeam.lineups=lineups;activeTeam.benches=benches}
+function renderTeamSelect(){ $('teamSelect').innerHTML=teams.map(t=>`<option value="${t.id}" ${t.id===activeTeamId?'selected':''}>${t.name}</option>`).join('');$('deleteTeam').disabled=teams.length===1}
+function activateTeam(id){syncTeam();activeTeam=teams.find(t=>t.id===id)||teams[0];activeTeamId=activeTeam.id;formation=activeTeam.formation;lineups=activeTeam.lineups;benches=activeTeam.benches;lineup=lineups[formation];bench=benches[formation];$('formationSelect').value=formation;save();renderTeamSelect();drawPitch()}
+$('teamSelect').addEventListener('change',e=>activateTeam(e.target.value));
+$('newTeam').onclick=()=>{const name=prompt('Nom de ta nouvelle équipe :','Nouvelle équipe');if(!name||!name.trim())return;syncTeam();const t=blankTeam(name.trim().slice(0,30));teams.push(t);activateTeam(t.id)};
+$('renameTeam').onclick=()=>{const name=prompt('Nouveau nom de l’équipe :',activeTeam.name);if(!name||!name.trim())return;activeTeam.name=name.trim().slice(0,30);save();renderTeamSelect()};
+$('deleteTeam').onclick=()=>{if(teams.length===1){alert('Tu dois conserver au moins une équipe.');return}if(!confirm(`Supprimer « ${activeTeam.name} » et sa composition ?`))return;teams=teams.filter(t=>t.id!==activeTeamId);activeTeam=teams[0];activeTeamId=activeTeam.id;formation=activeTeam.formation;lineups=activeTeam.lineups;benches=activeTeam.benches;lineup=lineups[formation];bench=benches[formation];$('formationSelect').value=formation;save();renderTeamSelect();drawPitch()};
+$('formationSelect').innerHTML=Object.entries(formations).map(([id,f])=>`<option value="${id}">${f.name}</option>`).join('');$('formationSelect').value=formation;renderTeamSelect();
+$('formationSelect').addEventListener('change',()=>{syncTeam();formation=$('formationSelect').value;if(!Array.isArray(lineups[formation]))lineups[formation]=Array(11).fill(null);lineup=lineups[formation];if(!Array.isArray(benches[formation]))benches[formation]=Array(7).fill(null);bench=benches[formation];save();drawPitch()});
+function save(){syncTeam();localStorage.setItem('raimonPlayers',JSON.stringify(players));localStorage.setItem('raimonCoins',coins);localStorage.setItem('raimonTeams',JSON.stringify(teams));localStorage.setItem('raimonActiveTeam',activeTeamId)}
 function drawPitch(){
- const slots=["GB","DD","DC","DC","DG","MDC","MC","MOC","AD","BU","AG"];
- $("pitch").innerHTML=slots.map((pos,i)=>{const p=players.find(x=>x.uid===lineup[i]);return `<div class="player"><b>${p?p.ovr:"—"}</b>${p?p.name:"Poste "+(i+1)}<br>${p?p.pos:pos}<button data-slot="${i}">${p?"Remplacer":"Choisir"}</button></div>`}).join("");
- document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{const i=+b.dataset.slot;let choices=players.map((p,j)=>`${j+1}. ${p.name} (${p.pos}, ${p.ovr})`).join("\n");let answer=prompt("Choisis un joueur en indiquant son numéro :\n"+choices);let n=Number(answer)-1;if(answer!==null&&players[n]){lineup[i]=players[n].uid;save();drawPitch()}});
- const selected=lineup.map(id=>players.find(p=>p.uid===id)).filter(Boolean);$("teamRating").textContent=selected.length+" / 11 joueurs placés"+(selected.length?" · Note moyenne : "+Math.round(selected.reduce((a,p)=>a+p.ovr,0)/selected.length):"");
+ const slots=formations[formation].slots,used=lineup.filter(Boolean);
+ const benchUsed=bench.filter(Boolean);
+ $('pitch').innerHTML=slots.map((slot,i)=>{
+  const [pos,label,col,row]=slot;const selected=players.find(p=>p.uid===lineup[i]);
+  const available=players.filter(p=>(!used.includes(p.uid)||p.uid===lineup[i])&&(!benchUsed.includes(p.uid)||p.uid===lineup[i])&&eligible(p,pos));
+  const options='<option value="">— Choisir —</option>'+available.map(p=>`<option value="${p.uid}" ${selected&&selected.uid===p.uid?'selected':''}>${p.name} · ${p.ovr}</option>`).join('');
+  return `<div class="player" style="--col:${col};--row:${row}"><span class="slotpos">${pos}</span><span>${label}</span><b>${selected?selected.ovr:'—'}</b><div class="chosen">${selected?selected.name:'Emplacement libre'}</div><select data-slot="${i}" aria-label="Choisir ${label}">${options}</select></div>`;
+ }).join('');
+ document.querySelectorAll('[data-slot]').forEach(sel=>sel.addEventListener('change',()=>{const i=Number(sel.dataset.slot);lineup[i]=sel.value||null;save();drawPitch()}));
+ const selected=lineup.map(id=>players.find(p=>p.uid===id)).filter(Boolean);
+ const starters=selected.map(p=>p.uid);
+ $('bench').innerHTML=Array.from({length:7},(_,i)=>{const picked=players.find(p=>p.uid===bench[i]);const available=players.filter(p=>(!starters.includes(p.uid)||p.uid===bench[i])&&(!benchUsed.includes(p.uid)||p.uid===bench[i]));const opts='<option value="">— Vide —</option>'+available.map(p=>`<option value="${p.uid}" ${picked&&picked.uid===p.uid?'selected':''}>${p.name} · ${p.ovr}</option>`).join('');return `<div class="bench-slot"><b>REMPLAÇANT ${i+1}</b><span>${picked?picked.name:'Place libre'}</span><select data-bench="${i}" aria-label="Choisir le remplaçant ${i+1}">${opts}</select></div>`}).join('');
+ document.querySelectorAll('[data-bench]').forEach(sel=>sel.addEventListener('change',()=>{const i=Number(sel.dataset.bench);bench[i]=sel.value||null;save();drawPitch()}));
+ const benchCount=bench.filter(Boolean).length; $('benchSummary').textContent=benchCount+' / 7 remplaçants sélectionnés · Avec les 15 joueurs actuellement disponibles, tu peux en placer jusqu’à '+Math.max(0,players.length-selected.length)+' sur le banc.';
+ $('teamRating').textContent=activeTeam.name+' · '+selected.length+' / 11 titulaires · '+formations[formation].name+(selected.length?' · Note moyenne : '+Math.round(selected.reduce((a,p)=>a+p.ovr,0)/selected.length):'');
+ drawChemistry(selected,slots);
 }
-function drawMarket(){const owned=new Set(players.map(p=>p.id));const offers=catalog.filter(p=>!players.some(o=>o.name===p.name)).slice(0,12);$("marketList").innerHTML=offers.map(p=>`<div class="marketrow"><span><b>${p.name}</b><br>${p.team} · ${p.ovr} GEN · ${p.rarity}</span><button data-buy="${p.id}">${p.ovr*35} 🪙</button></div>`).join("")||'<p class="muted">Tous les joueurs proposés sont déjà dans ta collection.</p>';document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const p=catalog.find(x=>x.id===b.dataset.buy),price=p.ovr*35;if(coins<price){alert("Pas assez de pièces.");return}coins-=price;players.push(freshPlayer({...p}));save();draw()})}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab));});
-$("search").addEventListener("input",draw);$("teamFilter").innerHTML='<option value="">Toutes les équipes</option>'+[...new Set(catalog.map(p=>p.team))].map(t=>`<option>${t}</option>`).join("");$("teamFilter").addEventListener("change",draw);
-$("open").onclick=()=>{if(coins<2000){$("result").textContent="Pas assez de pièces.";return}coins-=2000;const p=freshPlayer({...catalog[Math.floor(Math.random()*catalog.length)]});players.push(p);save();draw();$("result").className="show";$("result").innerHTML=`NOUVEAU JOUEUR !<div style="max-width:220px;margin:12px auto">${cardHTML(p,players.length-1)}</div>`};
-draw();
+function drawChemistry(selected,slots){
+ const countClub=selected.filter(p=>p.team==='Raimon').length;
+ const nations={};selected.forEach(p=>nations[p.flag]=(nations[p.flag]||0)+1);
+ let total=0;const details=[];
+ selected.forEach((p)=>{let points=0,club=countClub>=6?1:0,nat=(nations[p.flag]||0)>=5?1:0,fit=1;points=club+nat+fit;total+=points;details.push(`${p.name} : ${points}/3`);});
+ $('chemistryScore').textContent=`${total} / 33 · ${selected.length} titulaire(s) évalué(s)`;
+ $('chemistryDetails').textContent=selected.length?`Critères : +1 poste compatible, +1 club Raimon à partir de 6 joueurs, +1 nationalité à partir de 5 joueurs. Aucun critère de ligue. ${details.join(' · ')}`:'Place des titulaires pour calculer le collectif.';
+}
+$('clearTeam').onclick=()=>{lineup=Array(11).fill(null);bench=Array(7).fill(null);lineups[formation]=lineup;benches[formation]=bench;save();drawPitch()};
+function isUsedInAnyTeam(uid){return teams.some(t=>Object.values(t.lineups||{}).some(a=>Array.isArray(a)&&a.includes(uid))||Object.values(t.benches||{}).some(a=>Array.isArray(a)&&a.includes(uid)))}
+function drawMarket(){
+ const offers=roster.filter(p=>!players.some(o=>o.id===p.id));
+ $('marketBuyInfo').textContent=offers.length+' joueur(s) disponible(s) à l’achat · Prix : note générale × 35 · achats gratuits en mode Administrateur.';
+ $('marketList').innerHTML=offers.map(p=>`<div class="marketrow"><div class="market-player"><img src="${p.image}" alt=""><span><b>${p.name}</b><br>Raimon · ${p.ovr} GEN · ${p.pos}</span></div><span class="price">${p.ovr*35} IC</span><button data-buy="${p.id}">Acheter</button></div>`).join('')||'<p class="muted">Tu possèdes déjà les 15 joueurs actuellement disponibles. De nouveaux joueurs apparaîtront ici au fur et à mesure que nous agrandirons la collection.</p>';
+ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const p=roster.find(x=>x.id===b.dataset.buy);if(!p)return;const price=p.ovr*35;if(!adminMode&&coins<price){alert('Pas assez d’IC.');return}if(players.some(o=>o.id===p.id)){alert('Tu possèdes déjà ce joueur.');return}if(!adminMode)coins-=price;players.push({...p,uid:p.id+'-'+Math.random().toString(36).slice(2,7)});save();draw()});
+ $('marketSellInfo').textContent=players.length+' carte(s) dans ta collection · Vente rapide selon le barème validé.';
+ $('sellList').innerHTML=players.map(p=>{const locked=isUsedInAnyTeam(p.uid);const value=quickSellValue(p);return `<div class="marketrow"><div class="market-player"><img src="${p.image}" alt=""><span><b>${p.name}</b><br>${p.ovr} GEN · ${p.pos}${locked?'<br><small class="muted">Utilisé dans une équipe</small>':''}</span></div><span class="price">${value} IC</span><button class="sell" data-sell="${p.uid}" ${locked?'disabled title="Retire ce joueur de toutes tes équipes avant de le vendre"':''}>Vendre</button></div>`}).join('')||'<p class="muted">Ta collection est vide.</p>';
+ document.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>{const p=players.find(x=>x.uid===b.dataset.sell);if(!p||isUsedInAnyTeam(p.uid))return;if(!confirm(`Vendre ${p.name} pour ${quickSellValue(p)} IC ? Cette carte sera retirée de ta collection.`))return;players=players.filter(x=>x.uid!==p.uid);if(!adminMode)coins+=quickSellValue(p);save();draw()});
+}
+document.querySelectorAll('[data-market-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-market-tab]').forEach(x=>x.classList.toggle('active',x===b));$('marketBuy').style.display=b.dataset.marketTab==='buy'?'':'none';$('marketSell').style.display=b.dataset.marketTab==='sell'?'':'none'});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab))});$('search').addEventListener('input',draw);$('positionFilter').innerHTML='<option value="">Tous les postes</option>'+[...new Set(roster.map(p=>p.pos))].map(p=>`<option>${p}</option>`).join('');$('positionFilter').addEventListener('change',draw);
+const packTypes={gold:{count:1,cost:1000,title:'PACK OR',odds:[55,30,12,3]},premium:{count:3,cost:2500,title:'PACK OR PREMIUM',odds:[40,35,20,5]},rare:{count:5,cost:4000,title:'PACK OR RARE',odds:[20,35,35,10]}};
+const ratingBands=[[80,82],[83,85],[86,88],[89,90]];
+function drawPlayerForPack(cfg,alreadyPulled=[]){
+ const roll=Math.random()*100;let total=0,index=cfg.odds.findIndex(chance=>{total+=chance;return roll<total;});
+ if(index<0)index=cfg.odds.length-1;
+ let candidates=roster.filter(p=>p.ovr>=ratingBands[index][0]&&p.ovr<=ratingBands[index][1]&&!alreadyPulled.includes(p.id));
+ // Si la tranche est vide (ou épuisée dans ce pack), redistribuer sur les tranches encore disponibles.
+ if(!candidates.length){const available=ratingBands.map((band,i)=>({i,players:roster.filter(p=>p.ovr>=band[0]&&p.ovr<=band[1]&&!alreadyPulled.includes(p.id))})).filter(x=>x.players.length);if(!available.length)return null;const totalOdds=available.reduce((sum,x)=>sum+cfg.odds[x.i],0);let r=Math.random()*totalOdds;const chosen=available.find(x=>(r-=cfg.odds[x.i])<0)||available[available.length-1];candidates=chosen.players;}
+ // Les joueurs déjà possédés restent possibles, mais pèsent 5 fois moins qu'un joueur non possédé.
+ const weighted=candidates.map(p=>({p,weight:players.some(o=>o.id===p.id)?0.2:1}));const sum=weighted.reduce((a,x)=>a+x.weight,0);let pick=Math.random()*sum;return (weighted.find(x=>(pick-=x.weight)<0)||weighted[weighted.length-1]).p;
+}
+let packOpening=false;
+function openPack(type){const cfg=packTypes[type];if(!cfg||packOpening)return;if(!adminMode&&coins<cfg.cost){alert('Tu n’as pas assez d’IC pour ouvrir ce pack.');return}packOpening=true;document.querySelectorAll('[data-pack]').forEach(b=>b.disabled=true);if(!adminMode)coins-=cfg.cost;const pulled=[];for(let i=0;i<cfg.count;i++){const p=drawPlayerForPack(cfg,pulled.map(x=>x.id));if(p)pulled.push(p)}const owned=pulled.map(p=>({...p,uid:p.id+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}));players.push(...owned);save();draw();const box=$('packResults');box.className='pack-results show';box.innerHTML=`<h3>${cfg.title} · OUVERTURE</h3><p class="muted" style="text-align:center">${cfg.count} nouvelle(s) carte(s) ajoutée(s) à ta collection.</p><div class="pack-reveal-grid">${owned.map((p,i)=>`<div class="pack-reveal ${p.ovr>=88?'high':''}" data-reveal="${i}"><img src="${p.image}" alt="Carte originale ${p.name}"><b>${p.name}</b><span>${p.ovr} GEN · ${p.pos}</span>${p.ovr>=88?'<div class="eyebrow">JOUEUR HAUTE NOTE</div>':''}</div>`).join('')}</div><p class="pack-foot">Les doublons sont autorisés dans la collection. Les cartes originales n’ont pas été modifiées.</p>`;owned.forEach((p,i)=>setTimeout(()=>{const el=box.querySelector(`[data-reveal="${i}"]`);if(el)el.classList.add('visible')},350+i*420));setTimeout(()=>{packOpening=false;document.querySelectorAll('[data-pack]').forEach(b=>b.disabled=false)},350+owned.length*420)}
+document.querySelectorAll('[data-pack]').forEach(b=>b.addEventListener('click',()=>openPack(b.dataset.pack)));
+// Récompenses quotidiennes : distinctes du pack de bienvenue (désactivé sur le compte administrateur).
+const dailyRewards=[{label:'150 IC',coins:150},{label:'250 IC',coins:250},{label:'Pack Or',pack:'gold'},{label:'300 IC',coins:300},{label:'500 IC',coins:500},{label:'Pack Or Premium',pack:'premium'},{label:'750 IC + Pack Or Rare',coins:750,pack:'rare'}];
+function dailyState(){let st={day:0,last:0};try{st={...st,...JSON.parse(localStorage.getItem('raimonDaily')||'{}')}}catch(e){}const now=Date.now();if(st.last&&now-st.last>48*60*60*1000)st.day=0;return st;}
+function drawDaily(){const st=dailyState(),now=Date.now(),ready=!st.last||now-st.last>=24*60*60*1000;$('dailyCalendar').innerHTML=dailyRewards.map((r,i)=>`<article class="pack-option" style="opacity:${i<st.day?'.55':'1'}"><div class="pack-icon">${i<st.day?'✓':`J${i+1}`}</div><h3>Jour ${i+1}</h3><p>${r.label}</p><span class="price">${i<st.day?'Récupéré':i===st.day?'À récupérer':'À venir'}</span></article>`).join('');$('dailyStatus').textContent=ready?'Ta récompense est disponible':'Prochaine récompense dans 24 heures';$('dailyInfo').textContent=`Progression : jour ${Math.min(st.day+1,7)} sur 7. Le calendrier est indépendant du pack de bienvenue.`;$('claimDaily').disabled=!ready;$('claimDaily').textContent=ready?`Récupérer le jour ${st.day+1}`:'Récompense déjà récupérée';}
+function claimDaily(){const st=dailyState(),now=Date.now();if(st.last&&now-st.last<24*60*60*1000)return;const idx=st.day>=7?0:st.day,r=dailyRewards[idx];if(r.coins&&!adminMode)coins+=r.coins;if(r.pack){const cfg=packTypes[r.pack],pulled=[];for(let i=0;i<cfg.count;i++){const p=drawPlayerForPack(cfg,pulled.map(x=>x.id));if(p)pulled.push(p)}players.push(...pulled.map(p=>({...p,uid:p.id+'-daily-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)})));}
+ const next={day:idx+1,last:now};if(next.day>=7)next.day=0;localStorage.setItem('raimonDaily',JSON.stringify(next));save();draw();drawDaily();alert(`Récompense récupérée : ${r.label}`);}
+$('claimDaily').addEventListener('click',claimDaily);drawDaily();draw();
 </script></body></html>
